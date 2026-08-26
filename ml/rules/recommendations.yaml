@@ -1,0 +1,72 @@
+# Rule-based recommendations for BidyutBuddhi
+#
+# Each rule has:
+#   id:        stable identifier, stored in `recommendations.rule_id`
+#   severity:  info | warning | critical
+#   when:      simple predicate against a feature vector / summary stats
+#   est_savings_kwh: rough savings estimate (used in UI only)
+#   title_bn / title_en
+#   body_bn / body_en
+#
+# `when` is intentionally simple — a real engine would evaluate conditions
+# against rolling windows; we keep the format readable for v1.
+
+rules:
+
+  - id: peak_evening_shift
+    severity: warning
+    when: "evening_peak_kwh > daily_avg_kwh * 1.6 AND evening_hours_share > 0.45"
+    est_savings_kwh: 18.0
+    title_bn: "সন্ধ্যার চাহিদা খুব বেশি"
+    title_en: "Evening demand spike"
+    body_bn: "সন্ধ্যা ৬টা–১০টার মধ্যে কিছু কাজ (যেমন লন্ড্রি, রান্না) সরিয়ে নিলে প্রায় ১৮ kWh/মাস বাঁচতে পারে।"
+    body_en: "Shifting laundry or cooking out of 6–10 PM could save ~18 kWh/month."
+
+  - id: ac_idle_daytime
+    severity: critical
+    when: "daytime_ac_kwh > 8.0 AND occupants_home_day < 1"
+    est_savings_kwh: 32.0
+    title_bn: "এসি দিনের বেলায় চলছে"
+    title_en: "AC running while no one is home"
+    body_bn: "বাসায় কেউ না থাকলেও এসি চলছে। টাইমার বা স্মার্ট প্লাগ ব্যবহার করুন — মাসে ৩২ kWh পর্যন্ত সাশ্রয়।"
+    body_en: "Run a timer or smart plug on your AC — could save up to 32 kWh/month."
+
+  - id: fridge_door_left
+    severity: info
+    when: "fridge_kwh > 2.2"
+    est_savings_kwh: 9.0
+    title_bn: "ফ্রিজের ব্যবহার বেশি"
+    title_en: "High fridge consumption"
+    body_bn: "ফ্রিজের দরজা ঘন ঘন খুললে বা পুরনো সিল দরজা থাকলে এমন হতে পারে। সিল পরীক্ষা করুন।"
+    body_en: "Frequent door openings or worn gaskets can cause this — check the seal."
+
+  - id: lighting_overuse
+    severity: warning
+    when: "lighting_kwh > 6.0 AND sunset_hour_in_use == true"
+    est_savings_kwh: 11.0
+    title_bn: "আলোর ব্যবহার বেশি"
+    title_en: "Lighting overuse detected"
+    body_en: |
+      bn: |
+        এলইডি বাল্ব ব্যবহার করলে আলোর খরচ ৮০% কমে যায়।
+        একটি ঘরে ৪টি বাল্ব প্রতিস্থাপন করলে মাসে প্রায় ১১ kWh সাশ্রয়।
+      en: |
+        Switching to LED can cut lighting cost by 80%. Replacing 4 bulbs saves ~11 kWh/month.
+
+  - id: tv_idle_hours
+    severity: info
+    when: "tv_kwh > 1.5 AND active_hours < 2.0"
+    est_savings_kwh: 4.0
+    title_bn: "টিভি অলস চলছে"
+    title_en: "TV running idle"
+    body_bn: "টিভি চালু থাকলেও কেউ দেখছে না — অটো-স্লিপ টাইমার চালু করুন।"
+    body_en: "Enable auto-sleep timer on the TV."
+
+  - id: crisis_reduce_10pct
+    severity: critical
+    when: "settings.crisis_target_pct == 10 AND daily_total_kwh > settings.avg_kwh * 1.15"
+    est_savings_kwh: 25.0
+    title_bn: "সংকট মোড: ১০% কমাতে হবে"
+    title_en: "Crisis mode: cut 10%"
+    body_bn: "আগামী ৭ দিনে দৈনিক ব্যবহার ১০% কমাতে এসি তাপমাত্রা ১ ডিগ্রি বাড়ান এবং পিক আওয়ারে বড় কাজ এড়িয়ে চলুন।"
+    body_en: "For the next 7 days, raise AC by 1°C and avoid heavy loads during peak hours."

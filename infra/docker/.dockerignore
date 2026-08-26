@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.github
+infra/scripts
+apps/web/__tests__
+**/__pycache__
+*.pyc
+.mypy_cache
+.ruff_cache
+.pytest_cache
+*.log
+.env
+.env.local
+.env.*.local
+release

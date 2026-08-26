@@ -1,0 +1,11 @@
+{
+  "rows": 43800,
+  "households": 5,
+  "start": "2025-08-01 00:00:00",
+  "end": "2026-07-31 23:00:00",
+  "kwh_mean": 0.3396422328767123,
+  "kwh_std": 0.31672993991729076,
+  "missing_kwh": 0,
+  "seed": 42,
+  "note": "Synthetic BD-style demo data. Not real grid data."
+}

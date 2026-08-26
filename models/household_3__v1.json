@@ -1,0 +1,30 @@
+{
+  "name": "household_3",
+  "version": "v1",
+  "feature_columns": [
+    "hour",
+    "day",
+    "weekday",
+    "month",
+    "dayofyear",
+    "is_weekend",
+    "is_holiday",
+    "n_occupants",
+    "temperature_c",
+    "humidity",
+    "appliance_load",
+    "kwh_lag_1h",
+    "kwh_lag_24h",
+    "kwh_lag_168h",
+    "kwh_roll_6h",
+    "kwh_roll_24h",
+    "kwh_roll_24h_std"
+  ],
+  "metrics": {
+    "mae": 0.006796080172997402,
+    "rmse": 0.011778095447224926,
+    "mape_pct": 2.351759528326709
+  },
+  "trained_at": "2026-08-10T13:47:08+00:00",
+  "model_path": "models\\household_3__v1.pkl"
+}

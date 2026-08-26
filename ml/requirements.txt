@@ -1,0 +1,23 @@
+# ML pipeline dependencies (Python 3.12).
+# Pin to ranges that work with numpy 2.x and the v1 model set.
+
+pandas>=2.2,<3.0
+numpy>=2.0,<3.0
+scikit-learn>=1.5,<2.0
+scipy>=1.13,<2.0
+
+# Gradient-boosted trees (optional but recommended for the v1 leaderboard).
+xgboost>=2.0,<3.0
+lightgbm>=4.3,<5.0
+
+# Forecasting / stats (used for the SARIMA-style checks in Phase 8).
+statsmodels>=0.14,<1.0
+
+# Testing.
+pytest>=8.0,<9.0
+
+# Serialisation of fitted models.
+joblib>=1.4,<2.0
+
+# YAML for the rules-of-thumb engine.
+PyYAML>=6.0,<7.0
